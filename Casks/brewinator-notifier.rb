@@ -1,6 +1,6 @@
 cask "brewinator-notifier" do
-  version "0.18.1"
-  sha256 "2f3b31ba33ef5d2356b0246f7229b60630cc9da72792e2243f7270fd1da20be9"
+  version "0.19.0"
+  sha256 "8a99f0c6049e2e6d1ad698febf080b99eda6b3360c85cac2aecccc3ceb57b8e3"
 
   url "https://github.com/Duracell1989/brewinator/releases/download/v#{version}/BrewinatorNotify.zip"
   name "Brewinator Notify"
