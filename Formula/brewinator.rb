@@ -1,8 +1,8 @@
 class Brewinator < Formula
   desc "Fetch and archive release notes for outdated Homebrew packages"
   homepage "https://github.com/Duracell1989/brewinator"
-  url "https://github.com/Duracell1989/brewinator/archive/refs/tags/v0.19.0.tar.gz"
-  sha256 "7e4153030e3ae59eabafb0c365379ac9aaaf1e64282838397810f1386bcea42a"
+  url "https://github.com/Duracell1989/brewinator/archive/refs/tags/v0.20.0.tar.gz"
+  sha256 "854d781fbc1178d3183edb813c7b2956429e0f54256e6f35364556f20e1b59d3"
   license "MIT"
 
   depends_on xcode: ["16.0", :build]
