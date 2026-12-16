@@ -1,16 +1,16 @@
-cask "brewinator-notifier" do
-  version "0.22.0"
-  sha256 "530bf167f0a9701ed93b45b5e0723654effac27c2132dafdb505397fa904464d"
+cask "upkeepinator-notifier" do
+  version "0.23.0"
+  sha256 "496b33699c07558fffc412695cea963f0c599c7fd3bff244d5acb5c8a02a781a"
 
-  url "https://github.com/Duracell1989/brewinator/releases/download/v#{version}/BrewinatorNotify.zip"
-  name "Brewinator Notify"
-  desc "Resident notification agent for brewinator - real icon, name, and click target"
-  homepage "https://github.com/Duracell1989/brewinator"
+  url "https://github.com/Duracell1989/upkeepinator/releases/download/v#{version}/UpkeepinatorNotify.zip"
+  name "Upkeepinator Notify"
+  desc "Resident notification agent for upkeep - real icon, name, and click target"
+  homepage "https://github.com/Duracell1989/upkeepinator"
 
   depends_on macos: :sonoma
 
-  app "BrewinatorNotify.app"
-  # brewinator (the formula) picks this up automatically once installed - see
+  app "UpkeepinatorNotify.app"
+  # upkeepinator (the formula) picks this up automatically once installed - see
   # NotifierSelection in the formula's own source. No plist ships in the
   # release zip; install-agent.sh writes it, and is the only thing here that
   # can load it. Homebrew's declarative install steps run inside a sandbox and
@@ -24,22 +24,22 @@ cask "brewinator-notifier" do
   # picks it up about a throttle interval later, once the move lands.
   installer script: {
     executable: "install-agent.sh",
-    args:       ["#{appdir}/BrewinatorNotify.app/Contents/MacOS/BrewinatorNotify"],
+    args:       ["#{appdir}/UpkeepinatorNotify.app/Contents/MacOS/UpkeepinatorNotify"],
     sudo:       false,
   }
 
-  uninstall launchctl: "dev.b89.brewinator.notifier"
+  uninstall launchctl: "dev.b89.upkeepinator.notifier"
 
-  zap trash: "~/Library/LaunchAgents/dev.b89.brewinator.notifier.plist"
+  zap trash: "~/Library/LaunchAgents/dev.b89.upkeepinator.notifier.plist"
 
   caveats do
     <<~EOS
-      Brewinator Notify is installed and its agent is loaded; launchd keeps it
+      Upkeepinator Notify is installed and its agent is loaded; launchd keeps it
       running and relaunches it at login. The first notification it shows will
       trigger a macOS permission prompt - approve it, or check
-      System Settings > Notifications for "Brewinator Notify" if none appears.
+      System Settings > Notifications for "Upkeepinator Notify" if none appears.
 
-      brewinator picks it up automatically - no config change needed.
+      upkeep picks it up automatically - no config change needed.
     EOS
   end
 end
