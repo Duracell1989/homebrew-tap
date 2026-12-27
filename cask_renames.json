@@ -1,3 +1,4 @@
 {
-  "brewinator-notifier": "upkeepinator-notifier"
+  "brewinator-notifier": "appkeeper-notifier",
+  "upkeepinator-notifier": "appkeeper-notifier"
 }
