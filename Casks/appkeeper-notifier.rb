@@ -1,16 +1,16 @@
-cask "upkeepinator-notifier" do
-  version "0.23.0"
-  sha256 "496b33699c07558fffc412695cea963f0c599c7fd3bff244d5acb5c8a02a781a"
+cask "appkeeper-notifier" do
+  version "0.24.0"
+  sha256 "8986c7084351a762748e9e60db37be32296678afb68d173c11e5fa1c8e4332b4"
 
-  url "https://github.com/Duracell1989/upkeepinator/releases/download/v#{version}/UpkeepinatorNotify.zip"
-  name "Upkeepinator Notify"
-  desc "Resident notification agent for upkeep - real icon, name, and click target"
-  homepage "https://github.com/Duracell1989/upkeepinator"
+  url "https://github.com/Duracell1989/appkeeper/releases/download/v#{version}/AppKeeperNotify.zip"
+  name "AppKeeper Notify"
+  desc "Resident notification agent for appkeep - real icon, name, and click target"
+  homepage "https://github.com/Duracell1989/appkeeper"
 
   depends_on macos: :sonoma
 
-  app "UpkeepinatorNotify.app"
-  # upkeepinator (the formula) picks this up automatically once installed - see
+  app "AppKeeperNotify.app"
+  # appkeeper (the formula) picks this up automatically once installed - see
   # NotifierSelection in the formula's own source. No plist ships in the
   # release zip; install-agent.sh writes it, and is the only thing here that
   # can load it. Homebrew's declarative install steps run inside a sandbox and
@@ -24,22 +24,22 @@ cask "upkeepinator-notifier" do
   # picks it up about a throttle interval later, once the move lands.
   installer script: {
     executable: "install-agent.sh",
-    args:       ["#{appdir}/UpkeepinatorNotify.app/Contents/MacOS/UpkeepinatorNotify"],
+    args:       ["#{appdir}/AppKeeperNotify.app/Contents/MacOS/AppKeeperNotify"],
     sudo:       false,
   }
 
-  uninstall launchctl: "dev.b89.upkeepinator.notifier"
+  uninstall launchctl: "dev.b89.appkeeper.notifier"
 
-  zap trash: "~/Library/LaunchAgents/dev.b89.upkeepinator.notifier.plist"
+  zap trash: "~/Library/LaunchAgents/dev.b89.appkeeper.notifier.plist"
 
   caveats do
     <<~EOS
-      Upkeepinator Notify is installed and its agent is loaded; launchd keeps it
+      AppKeeper Notify is installed and its agent is loaded; launchd keeps it
       running and relaunches it at login. The first notification it shows will
       trigger a macOS permission prompt - approve it, or check
-      System Settings > Notifications for "Upkeepinator Notify" if none appears.
+      System Settings > Notifications for "AppKeeper Notify" if none appears.
 
-      upkeep picks it up automatically - no config change needed.
+      appkeep picks it up automatically - no config change needed.
     EOS
   end
 end
