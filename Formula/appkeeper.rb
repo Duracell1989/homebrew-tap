@@ -1,8 +1,8 @@
 class Appkeeper < Formula
   desc "Fetch release notes for outdated packages and upgrade them on request"
   homepage "https://github.com/Duracell1989/appkeeper"
-  url "https://github.com/Duracell1989/appkeeper/archive/refs/tags/v0.24.0.tar.gz"
-  sha256 "f13d374292d428ed3bbf7a858b8ba7660d54cf60340fda70e556a91ef793731a"
+  url "https://github.com/Duracell1989/appkeeper/archive/refs/tags/v0.24.1.tar.gz"
+  sha256 "f8705cfc3303b1fe20e778cab22835a19f98d25a909ad405c1ed4fe11f21705f"
   license "MIT"
 
   depends_on xcode: ["16.0", :build]
