@@ -1,6 +1,6 @@
 cask "appkeeper-notifier" do
-  version "0.24.0"
-  sha256 "8986c7084351a762748e9e60db37be32296678afb68d173c11e5fa1c8e4332b4"
+  version "0.24.1"
+  sha256 "c83ff6026de6f453c396239e2704b992c19f93f5d907ba632e92cfade36bcc76"
 
   url "https://github.com/Duracell1989/appkeeper/releases/download/v#{version}/AppKeeperNotify.zip"
   name "AppKeeper Notify"
