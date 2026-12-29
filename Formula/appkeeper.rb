@@ -1,16 +1,16 @@
 class Appkeeper < Formula
   desc "Fetch release notes for outdated packages and upgrade them on request"
   homepage "https://github.com/Duracell1989/appkeeper"
-  url "https://github.com/Duracell1989/appkeeper/archive/refs/tags/v0.24.1.tar.gz"
-  sha256 "f8705cfc3303b1fe20e778cab22835a19f98d25a909ad405c1ed4fe11f21705f"
+  url "https://github.com/Duracell1989/appkeeper/releases/download/v0.24.2/appkeep-0.24.2-universal.tar.gz"
+  sha256 "420cf6547067fc7eb91d59cdb2c598e0bdf0b87d3143efaf57950e85423b42ae"
   license "MIT"
 
-  depends_on xcode: ["16.0", :build]
   depends_on macos: :sonoma
 
+  # Prebuilt since 0.24.2: one universal binary (Apple silicon and Intel),
+  # signed and notarized by the release workflow, so no Xcode is needed.
   def install
-    system "swift", "build", "--disable-sandbox", "-c", "release"
-    bin.install ".build/release/appkeep"
+    bin.install "appkeep"
   end
 
   test do
